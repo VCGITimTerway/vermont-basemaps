@@ -209,7 +209,7 @@ the 1' contour layer.
     label-after-feature (the safe direction).
 - [`buildings-2022-white-desat`](buildings-2022-white-desat) — the
   already-separate, Desaturated-specific "Buildings 2022" item (item
-  `b9f60490ca3d4a3f8d6af6c80e4b8c96`, titled "...Buildings 2022 f8f8f8"
+  `b9f60490ca3d4a3f8d6af6c80e4b8c96`, titled "...Buildings 2022 f1f1f1"
   — distinct from the shared item used by Base Topo/Base, so this only
   affects Desaturated). A single flat fill (`#f1f1f1`) + stroke outline
   (`#dbdbda`), rather than the two-layer `fill-translate` drop-shadow

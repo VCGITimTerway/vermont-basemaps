@@ -6,7 +6,7 @@ this table by hand.
 
 **Live embed:** <https://vcgitimterway.github.io/vermont-basemaps/webmap-tests/topographic-test-02e-desaturated/>
 **ArcGIS Online item:** <https://vcgi.maps.arcgis.com/apps/mapviewer/index.html?webmap=fcda751408f64e42a8371b797524f769>
-**AGOL item title:** "Basemap 2026 Test 02e Desaturated"
+**AGOL item title:** "VT Basemap 2026 - Desaturated - Test 02e"
 **Test extent:** centered roughly -72.51, 43.88 at a statewide view
 
 Reference example for the **Desaturated** Group Layer configuration — a
@@ -48,7 +48,7 @@ Three groups:
 | 9 | VT Data — E911 Alpine Ski Lifts | [AGOL hosted feature layer](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Emergency_ALPINELIFTS_line_SP_v1/FeatureServer/0) | On | — | Minimum scale 1:48,529 (zoomed in only) |
 | 10 | VT Mask - GeoJSON Test | [`vermont-mask.geojson`](../../basemap-styles/human-geography-detail-blue-water/vermont-mask.geojson) | On | — | Scale range 1:0–1:794,605 |
 | 11 | VT Data - State Boundary | [AGOL hosted FeatureServer](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Boundary_BNDHASH_poly_vtbnd_SP_v1/FeatureServer/0) | On | — | Transparent fill, light gray `#e0e0e0` dashed outline — already neutral, not re-styled |
-| 12 | VT Basemap 2026 Context Boundaries **Desaturated** | VCGI vector tile layer, item `a6a4272f7f904905b13644e20de6f6ea` | On *(presumed — no explicit `visibility` key)* | — | Water desaturated to `#d4dadc`, matching Light Roads Desat's water fill — see [style file](../../basemap-styles/vt-basemap-2026-context-boundaries-desat); boundary-line grays unchanged. Scale range extends to 1:867,647 here (vs. 1:794,117 in the non-desaturated version) |
+| 12 | VT Basemap 2026 Context Boundaries **DESAT** | VCGI vector tile layer, item `a6a4272f7f904905b13644e20de6f6ea` | On *(presumed — no explicit `visibility` key)* | — | Water desaturated to `#d4dadc`, matching Light Roads Desat's water fill — see [style file](../../basemap-styles/vt-basemap-2026-context-boundaries-desat); boundary-line grays unchanged. Scale range extends to 1:867,647 here (vs. 1:794,117 in the non-desaturated version) |
 
 ### Boundaries group (Group layer item)
 
@@ -60,7 +60,7 @@ Not re-styled for this configuration.
 
 | # | Layer | Source | On? | Notes |
 |---|---|---|---|---|
-| 13 | World Terrain Reference Labels Light **Desaturated** | VCGI vector tile layer, item `8c0999ee861c4c66801b6bcb1bc0ffd6` | On *(presumed — no explicit `visibility` key)* | All water-feature label text (lakes, rivers, bays, marine/ocean, ferry route names) desaturated to `#9DA9B1`; marine label halos normalized to the standard `#fcfcfa`; trail/pedestrian label family (`Road/label/Pedestrian`, `Road tunnel/label/Pedestrian`, `Trail or path/label/Default`, `Pedestrian/label/Default`) lightened to `#b6bcad` — see [style file](../../basemap-styles/world-terrain-reference-labels-light-desat). `minScale` ≈ 1:691,175 |
+| 13 | World Terrain Reference Labels Light **Desaturated** | VCGI vector tile layer, item `8c0999ee861c4c66801b6bcb1bc0ffd6` | On *(presumed — no explicit `visibility` key)* | All water-feature label text (lakes, rivers, bays, marine/ocean, ferry route names) desaturated to `#9DA9B1`; marine label halos normalized to the standard `#fcfcfa`; trail/pedestrian label family (`Road/label/Pedestrian`, `Road tunnel/label/Pedestrian`, `Trail or path/label/Default`, `Pedestrian/label/Default`) lightened to `#b6bcad` — see [style file](../../basemap-styles/world-terrain-reference-labels-light-desat). `minScale` ≈ 1:749,999 (handoff point with City Points DESAT's `maxScale`, row 15) |
 | 14 | VT Basemap 2026 Town Labels Manual Deconflict **DESAT** | VCGI vector tile layer, item `70bdd74a5472484eaa169b583a642237` — Save As copy of the shared item (`04faa79cda0446759b7024bb9b46e3ff`, used as-is by Base Topo/Base) | On *(presumed)* | Text color lightened `#505050` → `#758191`, matching `Neighborhood`'s color — see [style file](../../basemap-styles/vt-basemap-2026-town-labels-desat) |
 | 15 | VT Basemap 2026 City Points WM - Levels 6 7 8 **DESAT** | VCGI vector tile layer, item `77b6f532de0b4da091cbc07f1d38a75c` — Save As copy of the shared item (`a58653bb5d8947b0909ccbdec1cb463f`, used as-is by Base Topo/Base) | On *(presumed)* | Text color lightened `#505050` → `#758191` across all three zoom tiers (Default/Regional/Other), including the Barre tier placement fix (moved to the close-in-only tier, matching Middlebury/White River Junction); circle marker stroke (`#4E4E4E`) unchanged — see [style file](../../basemap-styles/vt-basemap-2026-city-points-desat) |
 
