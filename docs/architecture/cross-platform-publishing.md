@@ -9,7 +9,18 @@ it's published today. Companion to [`foundational-layers.md`](foundational-layer
 which covers the architecture generally — this is the concrete, per-layer
 punch list.
 
-## Recommendation: one PMTiles tileset per background/cartographic layer, not two separate publishing paths
+**Status: contingent, not a committed roadmap.** The analysis below
+assumes ArcGIS/open-source parity is a goal worth pursuing. That isn't
+settled — the near-term driver of this work is the **Vermont Atlas**, an
+in-development application built on Esri's ArcGIS SDK, and whether an
+open-source (MapLibre) equivalent is even needed right now is still an
+open question (see
+[`foundational-layers.md`](foundational-layers.md#gaps--open-questions),
+Gaps 2–4). Read this as the per-layer punch list for *if/when*
+open-source parity becomes a priority, not as a decided publishing
+format or migration plan.
+
+## Candidate recommendation (if open-source parity is pursued): one PMTiles tileset per background/cartographic layer, not two separate publishing paths
 
 For layers that are purely cartographic background (contours, hydrography
 lines, place-name labels, building footprints shown as context — anything

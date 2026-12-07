@@ -15,6 +15,15 @@ visible misalignment between contour lines and the DEM-based hypsometric
 tint or hillshade in this repo's basemaps is expected, not a bug, until/
 unless the contours are regenerated from the 2023 QL1 data.
 
+This QL2 source is what's published today only because a statewide QL1
+contour product isn't available yet — the large file size of QL1 data has
+so far blocked completing a statewide product from it. VCGI has a
+decision pending between continuing to use this QL2 layer (fixing its
+known symbology issues via a republish) vs. getting a QL1-derived
+statewide product published as vector tiles instead — see
+[`../architecture/foundational-layers.md`](../architecture/foundational-layers.md#gaps--open-questions)
+Gap 1.
+
 ## Stewardship
 
 - **Maintained by:** VCGI Lidar Program (Steve Fugate, Lidar Program

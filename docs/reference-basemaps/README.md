@@ -10,11 +10,14 @@ different reasons:
 - **Technical reference** — most entries below are [MapLibre/Mapbox GL
   style.json](https://maplibre.org/maplibre-style-spec/) documents, several
   built against the [OpenMapTiles](https://github.com/openmaptiles/openmaptiles)
-  vector tile schema, a mature, widely-adopted schema for exactly the kind
-  of vector basemap tiles this project is moving toward with PMTiles (see
-  [`../architecture/foundational-layers.md`](../architecture/foundational-layers.md)).
-  Worth consulting for source-layer naming and layer-ordering conventions
-  when designing our own PMTiles vector schema.
+  vector tile schema, a mature, widely-adopted schema for the kind of
+  vector basemap tiles a PMTiles/open-source path would use, if VCGI ends
+  up pursuing one (see
+  [`../architecture/foundational-layers.md`](../architecture/foundational-layers.md#gaps--open-questions) —
+  not yet decided; the near-term focus is the ArcGIS SDK-based Vermont
+  Atlas application). Worth consulting for source-layer naming and
+  layer-ordering conventions if/when a PMTiles vector schema gets
+  designed.
 
 Entries are grouped by source below, since not everything here will come
 from OpenMapTiles — add a new `## <Source>` section for anything from

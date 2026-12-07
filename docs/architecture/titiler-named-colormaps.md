@@ -8,7 +8,11 @@ cancelled before it completed (it was fetching the full statewide DEM COG
 over the network and was taking a long time; cancelled to avoid an
 unnecessary large download, not because it failed). **Nothing here has
 been deployed or confirmed working against a live server.** Revisit and
-actually test before relying on it.
+actually test before relying on it. More broadly, whether TiTiler is
+even the approach VCGI ends up using to style/serve raster content in
+the production basemaps is itself undecided — see
+[`foundational-layers.md`](foundational-layers.md#gaps--open-questions)
+Gap 5. This whole document is moot if that decision goes the other way.
 
 ## Why
 

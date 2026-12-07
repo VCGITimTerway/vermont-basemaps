@@ -3,8 +3,10 @@
 Context for *why* the basemaps in this repo are built the way they are, not
 just *how* — the layer inventory, current vs. target delivery formats, and
 the publishing/maintenance workflow changes needed to support reliable,
-performant basemaps across both ArcGIS (Map Viewer, Experience Builder) and
-open-source (MapLibre/Leaflet/etc.) applications.
+performant basemaps, primarily for ArcGIS-based delivery (Map Viewer,
+Experience Builder, and the in-development ArcGIS SDK-based Vermont
+Atlas application), with open-source (MapLibre/Leaflet/etc.) delivery
+kept as a possible, not yet committed, secondary path.
 
 ## Planned basemaps
 
@@ -16,10 +18,17 @@ Not yet finalized, but the working set is:
 - Possibly separate **monochrome gray/white/black** basemaps (Protomaps-style),
   distinct from Light/Dark rather than a palette swap of them — undecided
 
-Every variant needs to work in both ArcGIS-based apps and open-source
-web apps, which is the main constraint shaping the delivery architecture
-below: raster and vector data each need a path that works on both sides,
-and ideally from one maintained source rather than two drifting copies.
+The near-term driver of this work is the **Vermont Atlas**, an
+in-development application built on Esri's ArcGIS SDK. That makes
+ArcGIS-based delivery (Map Viewer, Experience Builder, and the ArcGIS
+SDK app itself) the primary constraint shaping the delivery architecture
+below. Whether an open-source (MapLibre/Leaflet/etc.) equivalent is
+needed at all isn't decided yet — probably not, at least not before the
+Atlas app itself publishes — see
+[Style authoring](#gaps--open-questions) below. Raster and vector
+pipelines are still being kept dual-path (one maintained source feeding
+both) where that's cheap to do, without treating open-source parity as
+a hard requirement right now.
 
 ### Distribution/packaging — not yet addressed
 
@@ -74,6 +83,13 @@ basemap effort is a new *consumer* of both, not something building them
 from scratch.
 
 ### Raster → TiTiler
+
+**Status: proof of concept, not a committed production approach.**
+Whether TiTiler is what VCGI actually uses to style and serve raster
+content in the production basemaps is still undecided — see
+[Gap 5](#gaps--open-questions). The infrastructure and workflow below
+already exist and work; what's unresolved is whether basemap raster
+styling adopts this path.
 
 [`VCGI/titiler-deployment`](https://github.com/VCGI/titiler-deployment) — a
 TiTiler instance (AWS Lambda + CloudFront) at `https://titiler.geo.vermont.gov`,
@@ -214,7 +230,7 @@ service, **VT Data – Boundaries, All Lines**, while each level's
 | Parcels — Inactive | [AGOL hosted feature layer](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/ArcGIS/rest/services/FS_VCGI_VTPARCELS_WM_NOCACHE_v2/FeatureServer/0) | EPSG:3857 (Web Mercator) | Same service as Active, different layer ID. [Profile](../data-sources/parcels.md) |
 | Protected Lands | [AGOL hosted feature layer](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_PROTECTEDLND_poly_SP_v2/FeatureServer/0) | EPSG:32145 (VT State Plane) | Subtypes: state parks, state forests, national parks, national forests, national wildlife refuges, national wilderness areas, municipal parks, municipal forests. [Profile](../data-sources/protected-lands.md) |
 | Military Sites | [AGOL hosted feature layer](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_PROTECTEDLND_poly_SP_v2/FeatureServer/0) | EPSG:32145 (VT State Plane) | **Not a separate service** — a filtered subset of the Protected Lands service above. [Profile](../data-sources/protected-lands.md) |
-| 1' Contours (QL2 lidar) | [ArcGIS Server MapServer, cached](https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/MAP_VCGI_LIDARCONTOURS_WM_CACHE_v1/MapServer) (queryable) + [Esri Vector Tile Service](https://tiles.arcgis.com/tiles/BkFxaEFNwHqX3tAw/arcgis/rest/services/VECTOR_VCGI_CN1TGEN_WM_v1/VectorTileServer) | EPSG:3857 (Web Mercator), both services | No PMTiles build yet — see [Gaps](#gaps--open-questions). Styling currently authored per-basemap in Esri's Vector Tile Style Editor (see the contour color work in [`../dem-color-ramps/11class-monochrome-canvas/`](../dem-color-ramps/11class-monochrome-canvas/README.md)). [Profile](../data-sources/contours-1ft.md) |
+| 1' Contours (QL2 lidar, statewide VTS) | [ArcGIS Server MapServer, cached](https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/MAP_VCGI_LIDARCONTOURS_WM_CACHE_v1/MapServer) (queryable) + [Esri Vector Tile Service](https://tiles.arcgis.com/tiles/BkFxaEFNwHqX3tAw/arcgis/rest/services/VECTOR_VCGI_CN1TGEN_WM_v1/VectorTileServer) | EPSG:3857 (Web Mercator), both services | QL2-derived because a statewide QL1 product isn't available yet. Performant, but has symbology issues only a VCGI republish can fix — source decision (keep QL2 statewide vs. get QL1 statewide published) pending, see [Gap 1](#gaps--open-questions). Styling currently authored per-basemap in Esri's Vector Tile Style Editor (see the contour color work in [`../dem-color-ramps/11class-monochrome-canvas/`](../dem-color-ramps/11class-monochrome-canvas/README.md)). [Profile](../data-sources/contours-1ft.md) |
 | Surface Waters | [AGOL hosted feature layer](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/ArcGIS/rest/services/FS_VCGI_OPENDATA_Water_VHDCARTO_poly_SP_v1/FeatureServer/0) (waterbodies) + [line service](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/ArcGIS/rest/services/FS_VCGI_OPENDATA_Water_VHDCARTO_line_SP_v1/FeatureServer/0) | EPSG:32145 (VT State Plane), both services | VHDCARTO (cartographic Vermont Hydrography Dataset). [Profile](../data-sources/surface-waters.md) |
 | Base Land Cover | AGOL hosted feature layer | *pending* | Service links/projection to follow separately |
 | Land Cover — Impervious Surfaces | AGOL hosted feature layer | *pending* | |
@@ -258,36 +274,67 @@ limitation of PMTiles/MVT itself — a shared PMTiles pipeline can still
 support popups on the open-source side even for a layer that can't have
 them in Map Viewer.
 
-1. **Contours have no PMTiles build yet.** The queryable MapServer
-   ([`MAP_VCGI_LIDARCONTOURS_WM_CACHE_v1`](https://maps.vcgi.vermont.gov/arcgis/rest/services/EGC_services/MAP_VCGI_LIDARCONTOURS_WM_CACHE_v1/MapServer))
-   is a confirmed source to export from — see
+1. **Contour source decision pending (QL2 statewide vs. QL1 statewide).**
+   The only Esri Vector Tile Service for contours published statewide
+   today is sourced from (older, lower-resolution) QL2 lidar — used
+   because a statewide QL1 product isn't available yet, not by design.
+   It's performant, but has symbology issues that only a VCGI republish
+   of the service can fix. VCGI needs to decide between **(A)** keep
+   using the existing QL2 contours statewide layer (fixing the symbology
+   issues on a republish of it), or **(B)** get an updated, statewide
+   contour product from the newer QL1 lidar (the 2023 acquisition)
+   published as vector tiles instead — to date, QL1's file size has
+   blocked completing a statewide product that way. Don't plan a PMTiles
+   build against either source until this decision is made; see
    [`cross-platform-publishing.md`](cross-platform-publishing.md) for the
-   recommended approach (one shared PMTiles tileset for both platforms,
-   rather than maintaining the existing Esri Vector Tile Service as a
-   separate pipeline going forward).
-2. **No single source-of-truth export *process* formalized yet**, even
-   though many individual layers now have confirmed source URLs (see the
-   inventory above and the per-layer `data-sources/` profiles). As the
-   PMTiles pipeline matures, each VSDI/E911 layer needs one canonical
-   export (e.g., AGOL hosted feature layer → FlatGeobuf) that *both* the
-   PMTiles build and any Esri Vector Tile Service/Package publishing step
-   consume, rather than independently reading from (and potentially
-   drifting from) the source. The Esri Community Maps contribution
-   config is a partial precedent for this pattern (one source service,
-   one documented filter/label config) but feeds Living Atlas, not a
-   VCGI-controlled Esri Vector Tile Service.
-3. **Style authoring is one-directional.** Tooling exists to convert AGOL
-   renderer JSON → MapLibre `style.json` (`arcgis-webmap.mjs`, the
-   `arcgis-to-maplibre` skill), but not the reverse. If a basemap's visual
-   design gets authored MapLibre-first (as the color ramp work in this
-   repo effectively is), there's no automated path to an Esri Vector Tile
-   Style Editor equivalent — that's being done by hand per-layer right
-   now (e.g., the contour color work here).
-4. **Transportation and place names have no open-source path.** The
-   Esri-side answer is Living Atlas Human Geography (via the 6-month
-   Community Maps contribution), which doesn't help a MapLibre-based
-   basemap. These likely need their own VSDI → PMTiles pipeline,
-   independent of the Community Maps cadence.
+   general recommended approach once a source is settled.
+2. **Single source-of-truth export format not yet decided.** The leading
+   driver of this work is the **Vermont Atlas**, an in-development
+   application built on Esri's ArcGIS SDK. It isn't yet clear whether
+   Esri Vector Tiles, PMTiles, Hosted Feature Layers, or some other
+   format is the right publishing target for foundational content in the
+   production basemaps — the decision comes down to which services/
+   products would need to be published and continuously maintained in a
+   *new* format vs. which can keep using their current maintenance
+   workflow and format as-is. VCGI also doesn't own all of the source
+   foundational data the basemaps need (e.g. E911-sourced content, Living
+   Atlas layers) — those are maintained by other organizations on their
+   own schedules, which constrains what a single canonical export process
+   can standardize on. Once a target format is settled, each VSDI/E911
+   layer still needs one canonical export (e.g. AGOL hosted feature layer
+   → FlatGeobuf) that every downstream publishing step consumes, rather
+   than each step independently reading from (and potentially drifting
+   from) the source — the Esri Community Maps contribution config is a
+   partial precedent for this pattern (one source service, one documented
+   filter/label config), but it feeds Living Atlas, not a VCGI-controlled
+   service, so it doesn't settle the question on its own.
+3. **Style authoring: Esri Group Layers are the leading candidate,
+   MapLibre likely out of scope for now.** For delivering basemap
+   content, Esri Group Layers currently look like the leading option —
+   they can be managed and referenced by multiple applications/themes at
+   once, keep individual layers within them independently stylable, and
+   stay organized by group-layer "type" (see the Base/Base Topo/
+   Desaturated/Desaturated Imagery Group Layer configurations in
+   [`../webmap-tests/README.md#reusable-group-layers`](../webmap-tests/README.md#reusable-group-layers)).
+   Whether MapLibre needs to be considered at all right now is unclear —
+   probably not. If it becomes relevant, that's more likely to happen
+   only after the initial ArcGIS SDK-based Vermont Atlas application
+   publishes, not before. In the meantime, the existing tooling gap still
+   stands: conversion only runs one direction (AGOL renderer JSON →
+   MapLibre `style.json`, via `arcgis-webmap.mjs`/the `arcgis-to-maplibre`
+   skill) — there's no automated reverse path (MapLibre style → Esri
+   Vector Tile Style Editor input), so any MapLibre-first styling work
+   (like the color ramp work in this repo) still has to be hand-
+   translated to Esri's side per layer.
+4. **Transportation and place names: no open-source path, and that's OK
+   for now.** As with [Style authoring](#gaps--open-questions) above, the
+   near-term focus is the ArcGIS SDK-based Vermont Atlas application, so
+   it isn't yet clear whether an open-source equivalent for
+   transportation/place names is even needed. For now, the plan is to
+   keep leveraging VCGI's own Esri Community Maps contributions as they
+   surface in Living Atlas (Human Geography Detail / World Terrain
+   Reference Labels), rather than standing up a separate VSDI → PMTiles
+   pipeline for these themes.
    **Confirmed, not just theoretical:** restricting a Living Atlas vector
    tile layer to just Vermont (for the
    [Human Geography Detail - Blue Water style](../basemap-styles/human-geography-detail-blue-water/README.md))
@@ -297,22 +344,28 @@ them in Map Viewer.
    (no country/state attribution exists on the actual vector tiles,
    confirmed by decoding a live tile), and the fallback (an opaque mask
    polygon) cleanly crops polygons/lines but cuts labels off mid-word,
-   which only has an ugly-or-absent tradeoff, no clean fix. This is
-   concrete motivation to source transportation and place names from
-   VCGI's own VSDI data instead of Living Atlas for *both* platforms,
-   not just the open-source one. The VHDCARTO Waterbody/Waterline
-   services ([profile](../data-sources/surface-waters.md)) are a
-   confirmed, ready-to-use source for the water-feature-name portion of
-   this.
-5. **Per-variant raster styling presets aren't defined yet.** TiTiler can
-   serve arbitrary colormap/rescale per basemap variant (Light/Dark/
-   Physical Geography) from the same COGs, but those presets need to be
-   decided and captured (via `titiler-endpoint-generator`) so ArcGIS and
-   open-source apps reference the same parameterized endpoint rather than
-   independently-tuned copies.
+   which only has an ugly-or-absent tradeoff, no clean fix. If an
+   independent source is ever needed (not a near-term priority — see
+   above), the VHDCARTO Waterbody/Waterline services
+   ([profile](../data-sources/surface-waters.md)) remain a confirmed,
+   ready-to-use source for the water-feature-name portion of this.
+5. **Raster styling approach not yet decided — to be discussed by the
+   team.** It isn't yet clear how raster content (DEM/hillshade,
+   orthoimagery, etc.) will be styled and delivered in the basemaps, at
+   least for now. TiTiler *can* serve arbitrary colormap/rescale
+   parameters per basemap variant (Light/Dark/Physical Geography) from
+   the same COGs (see [Raster → TiTiler](#raster--titiler) above), but
+   whether that's the path VCGI actually proceeds with — versus some
+   other raster styling/delivery approach — hasn't been settled. The
+   TiTiler work documented in this repo so far is mostly proof of
+   concept, not a committed production path. Per-variant presets, and
+   the delivery format itself, need a team discussion before either gets
+   locked in.
 6. **DEM delivery is intentionally split, document it as such:**
-   TiTiler-COG (styled visual raster, cross-platform, used for the basemap
-   itself) vs. the existing PMTiles-Terrarium tileset (encoded elevation
+   TiTiler-COG (styled visual raster, cross-platform — the current
+   proof-of-concept candidate for basemap raster styling, see Gap 5
+   above) vs. the existing PMTiles-Terrarium tileset (encoded elevation
    values, open-source/MapLibre client-side use only — not usable in
    ArcGIS Online without custom decoding). Don't conflate these when
-   deciding how a given basemap layer should be served.
+   deciding how a given basemap layer should be served, regardless of
+   which raster styling approach the basemaps end up using.
