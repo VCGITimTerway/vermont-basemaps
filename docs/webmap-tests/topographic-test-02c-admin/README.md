@@ -44,6 +44,19 @@ Alpine Ski Lifts, VT Mask, State Boundary, and Context Boundaries —
 unchanged here except Alpine Trails' opacity, raised from 0.41 to 0.67
 in this test.
 
+**Buildings 2022 here is not actually the same as Test 02d's live state**
+— this map still carries the "VT Basemap 2026 Base" Group Layer item's
+original Buildings 2022 reference (item
+`7aa6aacbe79342f2843a4a5610490d18`, "White" style variant, scale range
+1:25,617–1:153), since Esri Group Layer items don't live-sync to web
+maps that already reference them. Test 02d's own webmap has since been
+individually switched to a different item (see
+[Test 02d's README](../topographic-test-02d-base/README.md#base-group)) —
+this map was never re-added from the group layer after that change, so
+it didn't pick it up. **Slated for replacement either way** — see
+[`basemap-styles/README.md`](../../basemap-styles/README.md#variants)
+(`human-geography-buildings-white-admin`), not yet swapped in.
+
 ### Town Boundaries group (Group layer item)
 
 Both sublayers point at the same VCGI municipal polygon service profiled

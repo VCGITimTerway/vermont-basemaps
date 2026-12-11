@@ -207,15 +207,63 @@ the 1' contour layer.
     still, at 14), `Road/label/Pedestrian` (15). Major/Highway/Freeway
     Motorway and Local-ramp classes are already aligned or
     label-after-feature (the safe direction).
-- [`buildings-2022-white-desat`](buildings-2022-white-desat) — the
-  already-separate, Desaturated-specific "Buildings 2022" item (item
-  `b9f60490ca3d4a3f8d6af6c80e4b8c96`, titled "...Buildings 2022 f1f1f1"
-  — distinct from the shared item used by Base Topo/Base, so this only
-  affects Desaturated). A single flat fill (`#f1f1f1`) + stroke outline
-  (`#dbdbda`), rather than the two-layer `fill-translate` drop-shadow
-  trick the source style uses elsewhere — on the desaturated basemap,
-  with no hillshade/base-color canvas beneath it, that shadow reads as
-  the building's actual edge rather than a subtle depth cue.
+- [`buildings-2022-white-desat`](buildings-2022-white-desat) — item
+  `b9f60490ca3d4a3f8d6af6c80e4b8c96`, titled "...Buildings 2022 f1f1f1".
+  Currently shared across **three** configurations, not just
+  Desaturated — Base (Test 02d), Desaturated (Test 02e), and
+  Desaturated Imagery (Test 02f) all reference this same item today. A
+  single flat fill (`#f1f1f1`) + stroke outline (`#dbdbda`), rather than
+  the two-layer `fill-translate` drop-shadow trick the source style uses
+  elsewhere — on the desaturated basemap, with no hillshade/base-color
+  canvas beneath it, that shadow reads as the building's actual edge
+  rather than a subtle depth cue.
+  **Status: slated for replacement**, along with every other "Buildings
+  2022" item (see the `human-geography-buildings-*` styles below) — VCGI
+  decided to source basemap building footprints from the Esri Living
+  Atlas building layer (fed by VCGI's own ongoing Community Maps
+  contribution) instead of this VCGI-hosted vector tile service, which
+  is built from a static, one-time 2021-10-27 export (see
+  [`building-footprints-cmp.md`](../data-sources/building-footprints-cmp.md)).
+  Not yet replaced in any webmap as of this writing — this entry stays
+  accurate until each config's swap actually happens.
+- **`human-geography-buildings-*`** (six flat style files: `-light`,
+  `-white-base-topo`, `-white-admin`, `-base`, `-desat`,
+  `-desat-imagery`) — **proposed replacements for every "Buildings 2022"
+  item above, not yet created as AGOL items.** Prepared so Tim can Save
+  As a new copy of the "Human Geography Base" Living Atlas item (item
+  `2afe5b807fa74006be6363fd243ffb30`, the same `World_Basemap_v2`-backed
+  reference already present — currently toggled off — in every one of
+  this repo's test webmaps) and paste one of these in per basemap.
+  Each is the full ~915-layer `World_Basemap_v2` default style with
+  every layer's `visibility` set to `"none"` except the `Building`
+  source-layer, which is restyled to look identical to the
+  corresponding "Buildings 2022" item it replaces:
+  - [`human-geography-buildings-light`](human-geography-buildings-light) —
+    matches the "Light" item (`a1c3a0b6c0414c1e9da3b237c5b9bbaa`, Test
+    01b): two-layer shadow (`fill-opacity: 0.25`, no offset) + solid fill
+    (`#f8f8f8`, `fill-translate: [-1, 1]`, anchor `map`).
+  - [`human-geography-buildings-white-base-topo`](human-geography-buildings-white-base-topo)
+    and [`human-geography-buildings-white-admin`](human-geography-buildings-white-admin) —
+    both match the "White" item (`7aa6aacbe79342f2843a4a5610490d18`,
+    currently shared by Test 02b Base Topo and Test 02c Admin): same
+    two-layer shadow/fill technique, fill `#ffffff`. Prepared as two
+    separate files — not because the look differs yet, but because the
+    "Buildings 2022 f1f1f1" item above already shows the maintenance
+    cost of one item backing multiple configurations, so Base Topo and
+    Admin each get their own independently-stylable reference going
+    forward.
+  - [`human-geography-buildings-base`](human-geography-buildings-base),
+    [`human-geography-buildings-desat`](human-geography-buildings-desat),
+    and [`human-geography-buildings-desat-imagery`](human-geography-buildings-desat-imagery) —
+    all three match "Buildings 2022 f1f1f1"'s current flat look (`#f1f1f1`
+    fill, `#dbdbda` outline, no shadow/offset), one file per
+    configuration (Base / Desaturated / Desaturated Imagery) instead of
+    the single shared item today, for the same independent-maintenance
+    reason.
+  Scale-gating (`minScale`/`maxScale`) stays a webmap-operational-layer
+  setting, not baked into these styles, matching how the old items work
+  today — see each webmap's own README for the range to carry over once
+  the swap happens.
 - [`vt-basemap-2026-town-labels-desat`](vt-basemap-2026-town-labels-desat)
   and [`vt-basemap-2026-city-points-desat`](vt-basemap-2026-city-points-desat) —
   Desaturated-specific Save As copies of **VT Basemap 2026 Town Labels

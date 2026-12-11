@@ -185,7 +185,7 @@ index:
 | Community Maps layer | Profile |
 |---|---|
 | Admin3 (Municipal Boundary) | [`boundaries.md`](../data-sources/boundaries.md#esri-community-maps-contribution-admin3) |
-| Building Footprint | [`building-footprints-cmp.md`](../data-sources/building-footprints-cmp.md) — a **static composite** (2021-10-27), not a maintained feed; VCGI hasn't yet decided what feeds future updates |
+| Building Footprint | [`building-footprints-cmp.md`](../data-sources/building-footprints-cmp.md) — a **static composite** (2021-10-27) VCGI contributed in the past; now superseded as a basemap source by consuming the Living Atlas `Building` layer directly, see that profile |
 | National Forest / National Park / State Forest / State Park | [`protected-lands.md`](../data-sources/protected-lands.md#subtype-values-confirmed-via-community-maps-contribution) |
 | Owner Parcel | [`parcels.md`](../data-sources/parcels.md#esri-community-maps-contribution-owner-parcel) |
 | Trail | [`trails-e911.md`](../data-sources/trails-e911.md#esri-community-maps-contribution) — distinct from the "Alpine Trails" polygon layer used in webmap tests |

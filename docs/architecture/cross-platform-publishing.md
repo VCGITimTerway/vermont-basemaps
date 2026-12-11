@@ -57,7 +57,7 @@ same source for the open-source side's rendering and popups.
 | 1ft Lidar Contours (Dark Olive) | Esri Vector Tile Service (`VECTOR_VCGI_CN1TGEN_WM_v1`) **and** a queryable ArcGIS Server MapServer | ✅ | 🔧 | Export source confirmed — see [`contours-1ft.md`](../data-sources/contours-1ft.md#current-source) |
 | Human Geography Detail — Blue Water | Esri Living Atlas (`World_Basemap_v2`), customized copy in [`basemap-styles/`](../basemap-styles/human-geography-detail-blue-water/README.md) | ✅ | 🔧 | Licensed Esri content, not exportable as-is. Open-source equivalent confirmed — see [`surface-waters.md`](../data-sources/surface-waters.md) |
 | Vermont Significant Wetlands Inventory | [AGOL hosted FeatureServer](https://services5.arcgis.com/Uzks6LSde6r23wwG/arcgis/rest/services/Vermont_Significant_Wetland_Inventory/FeatureServer/0) (ANR, who are VCGI staff — no cross-org data-sharing question here) | ✅ | 🔧 | Standard export |
-| Buildings 2022 | Vector tile, sourced from `ESRICMP_BuildingFootprintsVT_v1` | ✅ | 🔧, sourcing unresolved | A static composite, not a maintained feed — see [`building-footprints-cmp.md`](../data-sources/building-footprints-cmp.md) before treating this as a long-term pipeline |
+| Buildings 2022 | Being retired — VCGI decided to source basemap buildings from the Esri Living Atlas `Building` layer (`World_Basemap_v2`) instead, see [`building-footprints-cmp.md`](../data-sources/building-footprints-cmp.md) | ✅ (old item) | N/A — not headed to PMTiles | Not a PMTiles candidate: the replacement is another Esri Living Atlas layer, restyled per basemap (see [`basemap-styles/README.md`](../basemap-styles/README.md#variants), `human-geography-buildings-*`), not an export pipeline |
 | E911 Alpine Ski Lifts | [AGOL hosted FeatureServer](https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Emergency_ALPINELIFTS_line_SP_v1/FeatureServer/0), `capabilities: Query,Extract` | ✅ | ✅ (proof of concept) | See [`../pmtiles-pipeline/alpine-ski-lifts/`](../pmtiles-pipeline/alpine-ski-lifts/README.md) — a working PMTiles file exists; production build should use tippecanoe once Docker is available (not installed in this environment) |
 | VT Mask (GeoJSON) | [This repo](../basemap-styles/human-geography-detail-blue-water/vermont-mask.geojson), served via GitHub Pages | ✅ | ✅ | Already cross-platform as-is |
 | Human Geography Label | Esri Living Atlas vector tile | ✅ | 🔧, needs its own source | Licensed Esri content. Candidate VCGI source for place names generally: `BasemapLandmarks_GEONAME` (metadata record identified, not yet opened) |
@@ -71,13 +71,14 @@ same source for the open-source side's rendering and popups.
 1. Run the Alpine Ski Lifts proof of concept through real tippecanoe
    (once Docker is available) and compare against the hand-rolled
    version in [`pmtiles-pipeline/alpine-ski-lifts/`](../pmtiles-pipeline/alpine-ski-lifts/README.md).
-2. Decide what should feed *future* updates to Buildings 2022 (the
-   current `ESRICMP_BuildingFootprintsVT_v1` service is a static
-   composite, not a maintained pipeline — see above), and open
-   `BasemapLandmarks_GEONAME` to confirm it's the right VCGI source for
-   general place names (same approach used for the DEM/hillshade/
-   contours/parcels/boundaries profiles already done in
-   [`data-sources/`](../data-sources/README.md)).
+2. Swap each basemap's "Buildings 2022" layer over to the new Living
+   Atlas-based replacement (decided, styles prepared — see
+   [`building-footprints-cmp.md`](../data-sources/building-footprints-cmp.md)
+   and [`basemap-styles/README.md`](../basemap-styles/README.md#variants) —
+   not yet done in any webmap), and open `BasemapLandmarks_GEONAME` to
+   confirm it's the right VCGI source for general place names (same
+   approach used for the DEM/hillshade/contours/parcels/boundaries
+   profiles already done in [`data-sources/`](../data-sources/README.md)).
 3. Build the contour export from the MapServer's per-tier sublayers,
    replacing the current Esri-only Vector Tile Service with the shared
    PMTiles pipeline described above.

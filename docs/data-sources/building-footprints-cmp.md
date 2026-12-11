@@ -14,9 +14,21 @@ and every sampled record's `DATA_SOURCE` field reads **"ESRI CMP EXPORT
 20211027"** — confirming it was built once, around **2021-10-27**, from
 both land-cover-derived buildings and E911 building footprints as they
 existed at that time, with schema changes to match Community Maps'
-requirements (`Carto` category codes, `LABEL_LOCAL`, etc.). VCGI hasn't
-yet decided what feeds *future* updates to this layer or on what cadence
-— that's an open question, not a gap in this documentation.
+requirements (`Carto` category codes, `LABEL_LOCAL`, etc.).
+
+**Decision made: this static composite is being retired as the basemap's
+building-footprint source, not refreshed.** Rather than deciding a future
+update cadence for this VCGI-hosted service, VCGI is instead switching
+the basemaps to consume buildings directly from the Esri Living Atlas
+building layer (the `Building` source-layer in the `World_Basemap_v2`
+vector tile service) — performant, stylable via the same ArcGIS Vector
+Tile Style Editor workflow already used elsewhere, and kept current by
+VCGI's own ongoing Community Maps contribution rather than needing a
+VCGI-side refresh process. See
+[`../basemap-styles/README.md`](../basemap-styles/README.md) for the
+`human-geography-buildings-*` replacement styles (prepared, not yet live
+in any webmap) that restyle that Living Atlas layer to match each
+basemap's current "Buildings 2022" look.
 
 ## Stewardship
 
@@ -77,11 +89,18 @@ source).
 
 ## Path to PMTiles / TiTiler output
 
-- **Target format:** Undecided — resolve the "what feeds future updates"
-  question first. Exporting this static composite as-is would just
-  freeze the 2021-10-27 snapshot into a second format, not fix its
-  staleness.
-- **Known gaps / blockers:** No decision yet on future sourcing/cadence.
+- **Target format:** Not applicable — this service is being retired as
+  the basemaps' building-footprint source (see above), not exported to
+  PMTiles. Exporting this static composite as-is would just freeze the
+  2021-10-27 snapshot into a second format, not fix its staleness, which
+  is exactly why VCGI chose to switch to the live Living Atlas building
+  layer instead.
+- **Known gaps / blockers:** None remaining for this decision — the open
+  question this section used to track ("what feeds future updates") is
+  resolved. What's still open is mechanical: swapping each basemap's
+  "Buildings 2022" layer over to the new Living Atlas-backed replacement
+  hasn't happened yet — see
+  [`../basemap-styles/README.md`](../basemap-styles/README.md).
 
 ## Related
 
